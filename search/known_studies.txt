@@ -1,0 +1,2 @@
+# Known relevant studies used to validate the search (one DOI, PMID or arXiv id per line).
+# Fill before running check_known_studies on review b3b647b2d8be. Lines starting with # are ignored.

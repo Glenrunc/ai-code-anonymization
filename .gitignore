@@ -13,3 +13,9 @@ htmlcov/
 CLAUDE.local.md
 .claude/settings.local.json
 mutants/
+
+# Licensed database exports and screening data: never publish
+search/exports/*
+!search/exports/README.md
+screening/*
+!screening/README.md

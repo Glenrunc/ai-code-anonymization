@@ -2,6 +2,24 @@
 
 Scoping review (PICOC) on anonymizing customer data when using AI coding assistants
 
+## Research
+
+Scoping review, PICOC framework, PRISMA-ScR reporting. Search phase run with the
+`sysrev-search` MCP tools (review_id `b3b647b2d8be`).
+
+| Folder | Content |
+|---|---|
+| `protocol/` | Review protocol: question, PICOC, eligibility, sources |
+| `search/` | Strategy, per-database strings, known studies, grey literature log |
+| `search/exports/` | Database exports (git-ignored: licensed data) |
+| `screening/` | Deduplicated records and screening exports (git-ignored) |
+| `extraction/` | Data-charting form |
+| `src/` | Analysis code, when needed |
+
+Workflow: `search_sources` (arXiv, OpenAlex, Semantic Scholar) → run `search/strings/` in
+licensed databases → `import_export` → `deduplicate` → `export_records` to `screening/` →
+screening → `chase_citations` → `prisma_report`.
+
 ## Setup
 
 ```bash
