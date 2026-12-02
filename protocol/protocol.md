@@ -111,53 +111,62 @@ searched (IEEE Xplore or ACM DL then searched), or a record outside the eligibil
 
 ## 7. Selection
 
-Automated pre-filter (reported in PRISMA as "records excluded by automation tools"):
-sources do not all apply the search strings the same way (Semantic Scholar cannot
-truncate inside a phrase; arXiv stems words; a record merged across sources carries the
-text of each), so open-source records are kept only when title, abstract or keywords
-contain at least one term of each search concept, with the same truncation rules as the
-search strings (`search/concepts.json`, code in
-`src/ai_code_anonymization/domain/prefilter.py`). Records without an abstract that fail the
-test are not excluded but screened by hand.
+Records are deduplicated with sysrev-search, then **all** deduplicated records (1,499 in
+review `be854f75ddbd`) are screened on title and abstract, then on full text, by the
+automated method below, run by sysrev-search (`run_screening_pass`).
 
-Records are deduplicated with sysrev-search, then screened on title and abstract, then on
-full text, by the automated method below.
+The keyword pre-filter (`search/concepts.json`, `src/ai_code_anonymization/domain/prefilter.py`)
+is no longer used for selection. It is kept only as a cross-check: its keep/exclude split is
+compared with the screening decisions in the log of `search/strategy.md`.
 
 ### 7.1 Automated decision method
 
 All decisions of the review (sources, validation studies, screening, full-text eligibility,
-data charting) are taken by a large language model and logged; the human author defines the
+data charting) are taken by large language models and logged; the human author defines the
 question and the protocol, audits a sample and is consulted only for a change of the
 research question, a result that contradicts this protocol, or an irreversible or public
 action.
 
-- **Model**: Claude Opus 5.5 (`claude-opus-5-5`), through Claude Code. The model id is
-  recorded with every decision; a change of model is logged and applies only to later
-  decisions.
-- **Two independent passes** ("two reviewers"): each record is screened twice with two
-  different instructions written from the eligibility criteria (§4): pass A reads the
-  criteria as inclusion tests, pass B as exclusion tests and is asked for the excluding
-  criterion. Pass B never sees the decisions of pass A. Each decision is include / exclude /
-  unsure, with a one-sentence reason citing the criterion. Unsure counts as include at the
-  title/abstract stage (the full text decides).
-- **Agreement**: Cohen's kappa between passes A and B (include vs. exclude, unsure merged
-  with include), reported for each stage with the raw counts.
-- **Resolution**: every disagreement goes to a third pass that sees both decisions and
-  their reasons and gives an argued final decision.
-- **Records**: decisions are written to `screening/decisions_*.csv` (record id, stage, pass,
-  model, instruction version, decision, reason, criterion). The instructions themselves are
-  versioned in the repository; methodological decisions are logged in `search/strategy.md`.
-  Screening files are not published (they contain licensed metadata).
-- **Control of the pre-filter**: 100 records drawn at random among those excluded by the
-  automated pre-filter are screened with the same method; any include triggers a review of
-  the pre-filter.
-- **Human audit**: at the end of title/abstract screening, 50 records drawn at random
-  (includes and excludes mixed) are screened by the author blind to the model's decisions.
-  Agreement between the author and the final model decisions (Cohen's kappa) is reported. A
-  kappa below 0.6, or any include missed by the model, leads to a revision of the
-  instructions and a new screening of the affected records.
-- The same method applies to full-text screening (with the reason for each exclusion) and to
-  the records found by citation chasing.
+- **Two independent passes, two different judges**: the first pass uses Claude Opus 5.5
+  (`claude-opus-5-5`), the second Claude Sonnet 5.5 (`claude-sonnet-5-5`), which reads the
+  records in reverse order. Each pass decides include / exclude for every record.
+- **Resolver**: Claude Opus 5.5 (`claude-opus-5-5`) judges the disagreements only; it sees
+  both decisions and their reasons and gives a final, argued decision. Records on which the
+  two passes agree take that decision.
+- **One versioned instruction** for all passes: `screening-v1`, the system prompt of
+  sysrev-search (`SYSTEM_PROMPT` in `sysrev_search/domain/screening_prompt.py`). It asks the
+  model to judge each record only against the criteria and the information shown, without
+  outside knowledge of the work; on title and abstract, to include when the record may meet
+  the criteria or when the information is not enough to decide, and to exclude only when a
+  criterion clearly fails; and to give each decision a reason written as
+  "Category: detail", reusing the same categories.
+- **Criteria**: §4 of this protocol (the "Include" and "Exclude" sections and the decision on
+  training-data privacy), copied verbatim; every pass of a stage receives exactly the same
+  text.
+- **Independence**: each batch of records (20 per batch on title and abstract, one record per
+  call on full text) is judged in a fresh, isolated `claude -p` session, without tools,
+  settings, memory or session persistence. A pass never sees another pass's decisions (the
+  resolver excepted) nor the conversation that launched it.
+- **Agreement**: Cohen's kappa between the first and second passes, reported for each stage
+  with the raw counts.
+- **Full text**: the open-access PDF of each record included on title and abstract is
+  retrieved by sysrev-search (`retrieve_full_texts`, via OpenAlex and arXiv) and judged
+  alone, with the same criteria. Each decision must quote, word for word, the passage of the
+  article it rests on; sysrev-search checks that the quote is in the extracted text and
+  refuses the decision otherwise. Records whose PDF cannot be retrieved are counted as "not
+  retrieved" (PRISMA) and are not judged.
+- **Records**: decisions, models, instruction version and a fingerprint of the criteria are
+  stored in the sysrev-search review and reported in its PRISMA report. Exports of the
+  decisions go to `screening/` (not published: licensed metadata). Methodological decisions
+  are logged in `search/strategy.md`.
+- **Human audit**: at the end of title/abstract screening, 50 records drawn at random by
+  sysrev-search (`screening_audit`; includes and excludes mixed) are screened by the author
+  blind to the models' decisions. Agreement between the author and the final decisions
+  (Cohen's kappa) is reported. A kappa below 0.6, or any include missed by the models, stops
+  the review and leads to a revision of the instructions and a new screening of the affected
+  records.
+- The same method applies to full-text screening and to the records found by citation
+  chasing (same title/abstract stage; the passes only handle the new records).
 
 ## 8. Data charting
 
@@ -175,14 +184,14 @@ legal framework; narrative summary of gaps. No quality appraisal (optional in sc
   OpenAlex, may be missed. Mitigation: validation against independent studies, citation
   chasing.
 - **Uneven source behaviour.** Semantic Scholar cannot truncate inside a phrase and arXiv
-  stems words; OpenAlex matches its own automatic keywords. The pre-filter applies one rule
-  to all sources, at the cost of excluding records whose matching text is only in fields we
-  do not see.
-- **Automated decisions.** Screening and charting by a language model can be systematically
-  wrong in ways two passes of the same model do not reveal (shared blind spots): kappa
-  between passes measures consistency, not validity. Mitigation: different instructions per
-  pass, argued resolution, a blind human audit of 50 records with reported agreement. The
-  results depend on the model version; decisions are logged with the model id.
+  stems words; OpenAlex matches its own automatic keywords. Every deduplicated record is screened, so
+  this noise costs screening effort but does not exclude records by keyword.
+- **Automated decisions.** Screening and charting by language models can be systematically
+  wrong in ways two passes do not reveal (shared blind spots): kappa between passes measures
+  consistency, not validity. Mitigation: two different models (Opus and Sonnet) in
+  isolated sessions, argued resolution, a blind human audit of 50 records with reported
+  agreement. Both passes share the same instruction (`screening-v1`), so instruction-induced
+  bias is not diversified. Results depend on the model versions, which are recorded.
 - **Single human author.** The audit is done by one person; no second human reviewer.
 - **Validation set.** The validation studies were chosen by the model from a prior review's
   references and from its own knowledge of the field, so they may share the model's view of
