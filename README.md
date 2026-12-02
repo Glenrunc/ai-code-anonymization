@@ -27,25 +27,19 @@ uv sync
 uv run pre-commit install
 ```
 
-### First push to GitHub: protect `main`
+### Branch protection
 
-CI only reports failures; branch protection is what blocks broken code from `main`.
-On GitHub: **Settings → Branches → Add branch ruleset** (or "Add rule") for `main`:
+`main` is not protected: this is a solo project, commits go straight to `main`, and the
+local pre-commit hooks run the same checks as CI before each commit. Only the owner can
+push, so the remaining risks are one's own mistakes:
 
-- Require a pull request before merging
-- Require status checks to pass: `quality`, `security`
-- Block force pushes
+- a `git push --force` that rewrites or loses history on GitHub;
+- deleting `main` by accident;
+- pushing a commit that skipped the hooks (`--no-verify`); CI then reports it, after the fact.
 
-Or with the GitHub CLI (after the first CI run, so the checks exist):
-
-```bash
-gh api -X PUT repos/{owner}/{repo}/branches/main/protection \
-  -F required_status_checks[strict]=true \
-  -f "required_status_checks[contexts][]=quality" \
-  -f "required_status_checks[contexts][]=security" \
-  -F enforce_admins=false -F required_pull_request_reviews=null \
-  -F restrictions=null -F allow_force_pushes=false
-```
+To block the first two without imposing pull requests, add a ruleset on `main` with
+**Block force pushes** and **Restrict deletions** (Settings → Rules → Rulesets). If
+collaborators join, also require a pull request and the `quality` and `security` checks.
 
 ## Development
 
