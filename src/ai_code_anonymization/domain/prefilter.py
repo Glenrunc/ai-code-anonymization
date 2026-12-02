@@ -1,7 +1,8 @@
 """Title/abstract/keywords pre-filter: keep records that contain a term of every concept.
 
-Mirrors a database field restriction such as Scopus TITLE-ABS-KEY for sources that also
-match full text (OpenAlex). Matching rules follow the search strings: a term is a phrase,
+Mirrors a database field restriction such as Scopus TITLE-ABS-KEY, so that every source is
+held to the same rule whatever its own search does (Semantic Scholar cannot truncate inside
+a phrase, arXiv stems words). Matching rules follow the search strings: a term is a phrase,
 `*` at the end truncates the last word, matching is case-insensitive and punctuation
 (hyphens included) counts as a space.
 """

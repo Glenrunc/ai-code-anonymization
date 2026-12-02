@@ -86,9 +86,11 @@ See `search/strategy.md`. Validated against `search/known_studies.txt`.
 ## 7. Selection
 
 Automated pre-filter (reported in PRISMA as "records excluded by automation tools"):
-OpenAlex searches full text, so open-source records are kept only when title, abstract or
-keywords contain at least one term of each search concept, with the same truncation rules
-as the search strings (`search/concepts.json`, code in
+sources do not all apply the search strings the same way (Semantic Scholar cannot
+truncate inside a phrase; arXiv stems words; a record merged across sources carries the
+text of each), so open-source records are kept only when title, abstract or keywords
+contain at least one term of each search concept, with the same truncation rules as the
+search strings (`search/concepts.json`, code in
 `src/ai_code_anonymization/domain/prefilter.py`). Records without an abstract that fail the
 test are not excluded but screened by hand.
 
