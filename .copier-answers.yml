@@ -1,0 +1,10 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.4.3
+_src_path: /home/glenmorton/python-template
+author_name: Glenrunc
+description: Scoping review (PICOC) on anonymizing customer data when using AI coding
+    assistants
+license: MIT
+package_name: ai_code_anonymization
+project_name: ai-code-anonymization
+python_version: '3.12'
