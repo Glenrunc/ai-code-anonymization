@@ -1,2 +1,16 @@
-# Known relevant studies used to validate the search (one DOI, PMID or arXiv id per line).
-# Fill before running check_known_studies on review b5ea921c3a8e. Lines starting with # are ignored.
+# Known relevant studies used to validate the search (one DOI per line; text after # ignored).
+# Chosen 2026-12-02 by claude-opus-5-5, independently of our search results: 3 from the
+# references of "Privacy and Utility in CodeLLMs: A Systematic Review" (10.3390/engproc2026153051)
+# that meet our eligibility criteria, 8 from the model's prior knowledge of the field.
+# Every title and DOI was verified in the OpenAlex API before use. Checked against review be854f75ddbd.
+10.1109/icse55347.2025.00229   # Decoding Secret Memorization in Code LLMs Through Token-Level Characterization (prior review)
+10.1016/j.neunet.2026.108606   # Mitigating sensitive information leakage in LLMs4Code through machine unlearning (prior review)
+10.1145/3702980                # Trained without My Consent: Detecting Code Inclusion in Language Models Trained on Code (prior review)
+10.1145/3660818                # Your Code Secret Belongs to Me: Neural Code Completion Tools Can Memorize Hard-Coded Credentials
+10.1145/3597503.3639074        # Unveiling Memorization in Code Models
+10.1145/3597503.3639133        # Traces of Memorisation in Large Language Models for Code
+10.1109/tse.2024.3482719       # Gotcha! This Model Uses My Code! Evaluating Membership Leakage Risks in Code Models
+10.1145/3742785                # Does Your Neural Code Completion Model Use My Code? A Membership Inference Approach
+10.48550/arxiv.2404.09066      # CodeCloak: A Method for Evaluating and Mitigating Code Leakage by LLM Code Assistants
+10.48550/arxiv.2410.05797      # CodeCipher: Learning to Obfuscate Source Code Against LLMs
+10.1145/3658644.3690283        # Using AI Assistants in Software Development: A Qualitative Study on Security Practices and Concerns

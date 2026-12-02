@@ -33,7 +33,14 @@
     "Amazon Q Developer",
     "Tabnine",
     "Gemini Code Assist",
-    "Cursor IDE"
+    "Cursor IDE",
+    "code model*",
+    "code completion",
+    "LLMs4Code",
+    "LLM4Code",
+    "code large language model*",
+    "large language models of code",
+    "pre-trained code model*"
   ],
   "intervention": [
     "anonymiz*",
@@ -45,6 +52,7 @@
     "code redaction",
     "prompt redaction",
     "data redaction",
+    "PII redaction",
     "data sanitization",
     "prompt sanitization",
     "PII detection",
@@ -56,6 +64,20 @@
     "data leakage prevention",
     "data loss prevention",
     "secret detection",
-    "data minimization"
+    "data minimization",
+    "privacy leak*",
+    "data leak*",
+    "information leak*",
+    "code leak*",
+    "credential leak*",
+    "secret leak*",
+    "memoriz*",
+    "memoris*",
+    "membership inference",
+    "training data extraction",
+    "data extraction attack*",
+    "hard-coded credential*",
+    "privacy risk*",
+    "machine unlearning"
   ]
 }

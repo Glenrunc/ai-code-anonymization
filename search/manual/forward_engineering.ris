@@ -1,0 +1,18 @@
+TY  - RPRT
+AU  - Suhas Gorur Ravi Kumar
+TI  - Forward Engineering Financial Data Systems: A Skills Framework for AI Coding Agents in Regulated Environments
+PY  - 2026
+DA  - 2026-06-23
+PB  - Zenodo
+DO  - 10.5281/zenodo.20817572
+UR  - https://doi.org/10.5281/zenodo.20817572
+AB  - The deployment of AI coding agents in enterprise software engineering has created a new class of governance challenge: agents generate code that technically works but routinely violates organizational policies, regulatory requirements, and domain-specific best practices. This problem is acute in financial data engineering, where generated code commonly fails to include data lineage annotations, PII redaction, audit logging, encryption patterns, and the regulatory metadata required for Sarbanes-Oxley (SOX), Basel Committee BCBS 239, Payment Card Industry DSS (PCI DSS), and General Data Protection Regulation (GDPR) compliance. This paper presents Jasus-Finlytics, an open-source framework that formalizes financial data engineering domain knowledge into structured skill files consumable by AI coding agents including Claude Code, GitHub Copilot, and Cursor. We introduce a YAML-frontmatter skill specification, an eighteen-skill reference library spanning modeling, governance, security, and compliance domains, and integration generators that translate skills into formats each major coding agent understands at runtime. We argue that the AI coding agent ecosystem requires a portable, versioned, governance-aware skills layer analogous to the role package managers play for software dependencies — and that without such a layer, every enterprise adopting AI coding agents is independently solving the same governance problem through bespoke prompt engineering. This duplication is itself a problem in regulated industries where consistency is a compliance requirement. The framework is reference-implemented in Python and released under MIT license. We describe the engineering principles that govern skill design, present a compliance scanner that validates generated code against installed skills, discuss the open problem of skill conflicts in multi-jurisdictional deployments, and outline a path toward industry-standard skill formats for AI-assisted code generation in regulated environments. The framework generalizes beyond finance to other regulated domains including healthcare, energy infrastructure, and government systems.
+KW  - coding agents
+KW  - skills framework
+KW  - regulatory compliance
+KW  - Sarbanes-Oxley Act
+KW  - GDPR
+KW  - data lineage
+LA  - en
+N1  - Added by hand on 2026-12-02 from OpenAlex W7165671258 (not returned by the v2-v4 searches).
+ER  -
