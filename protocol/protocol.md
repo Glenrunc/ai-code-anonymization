@@ -196,6 +196,16 @@ legal framework; narrative summary of gaps. No quality appraisal (optional in sc
   sessions, an argued resolution by another model (Opus), and a blind human audit of 50
   records with reported agreement, which remains mandatory. Results depend on the model
   versions, which are recorded.
+- **Title/abstract false negatives (declared, not corrected).** Two blind human audits of
+  50 records each (round 1 kappa 0.50, which the author judged careless; round 2 kappa 0.757)
+  found that the author included 6 of the 75 sampled records the models had excluded: 8.0%
+  (95% Wilson CI 3.7%-16.4%), i.e. about 100 (48-211) of the 1,291 excluded records. The
+  author decided (2026-12-03) to proceed without re-screening and to report this rate. The
+  reference is one person's judgement: several of these 6 records (a multi-agent routing
+  method, an API security tool, a synthetic health-data pipeline) look outside §4, so the rate
+  measures disagreement with the author more than proven misses. Citation chasing from the
+  included studies partly mitigates it. One round-2 disagreement may come from an abstract
+  shown truncated to the author.
 - **Single human author.** The audit is done by one person; no second human reviewer.
 - **Validation set.** The validation studies were chosen by the model from a prior review's
   references and from its own knowledge of the field, so they may share the model's view of
