@@ -111,8 +111,8 @@ searched (IEEE Xplore or ACM DL then searched), or a record outside the eligibil
 
 ## 7. Selection
 
-Records are deduplicated with litpilot, then **all** deduplicated records (1,499 in
-review `be854f75ddbd`) are screened on title and abstract, then on full text, by the
+Records are deduplicated with litpilot, then **all** deduplicated records (1,503 in
+review `60f7433c51ab`) are screened on title and abstract, then on full text, by the
 automated method below, run by litpilot (`run_screening_pass`).
 
 The keyword pre-filter (`search/concepts.json`, `src/ai_code_anonymization/domain/prefilter.py`)
@@ -127,9 +127,11 @@ question and the protocol, audits a sample and is consulted only for a change of
 research question, a result that contradicts this protocol, or an irreversible or public
 action.
 
-- **Two independent passes, two different judges**: the first pass uses Claude Opus 5.5
-  (`claude-opus-5-5`), the second Claude Sonnet 5.5 (`claude-sonnet-5-5`), which reads the
-  records in reverse order. Each pass decides include / exclude for every record.
+- **Two independent passes**: both use Claude Sonnet 5.5 (`claude-sonnet-5-5`); the second
+  reads the records in reverse order. Each pass decides include / exclude for every record.
+  Reason (decision 2026-12-03): to reduce usage, since Opus used about 2.4 times more per
+  record than Sonnet in the abandoned v5 runs (USD 2.20 for 280 records vs USD 2.39 for 720,
+  API-equivalent). The independence this costs is stated in §10.
 - **Resolver**: Claude Opus 5.5 (`claude-opus-5-5`) judges the disagreements only; it sees
   both decisions and their reasons and gives a final, argued decision. Records on which the
   two passes agree take that decision.
@@ -188,10 +190,12 @@ legal framework; narrative summary of gaps. No quality appraisal (optional in sc
   this noise costs screening effort but does not exclude records by keyword.
 - **Automated decisions.** Screening and charting by language models can be systematically
   wrong in ways two passes do not reveal (shared blind spots): kappa between passes measures
-  consistency, not validity. Mitigation: two different models (Opus and Sonnet) in
-  isolated sessions, argued resolution, a blind human audit of 50 records with reported
-  agreement. Both passes share the same instruction (`screening-v1`), so instruction-induced
-  bias is not diversified. Results depend on the model versions, which are recorded.
+  consistency, not validity. Both passes use the same model (Sonnet) and the same instruction
+  (`screening-v1`), differing only in record order and session: they are not truly
+  independent judges, so the kappa between them is probably optimistic. Mitigation: isolated
+  sessions, an argued resolution by another model (Opus), and a blind human audit of 50
+  records with reported agreement, which remains mandatory. Results depend on the model
+  versions, which are recorded.
 - **Single human author.** The audit is done by one person; no second human reviewer.
 - **Validation set.** The validation studies were chosen by the model from a prior review's
   references and from its own knowledge of the field, so they may share the model's view of
