@@ -1,6 +1,6 @@
 # Search strategy
 
-- sysrev-search review_id: `be854f75ddbd` (v5, current)
+- litpilot review_id (named sysrev-search until 2026-12-03): `be854f75ddbd` (v5, current)
 - Title: *Anonymization of customer data when using AI coding assistants: a scoping review (v5)*
 - Created: 2026-12-02. Superseded: v1 `9e3463a04748` (bare Copilot, Codex, redact*),
   v2 `b3b647b2d8be` (Population too narrow), v3 `90b2230674a8` (before the sysrev-search
@@ -53,7 +53,7 @@ anonymiz*, anonymis*, pseudonymi*, "de-identification", deidentification, "data 
 `concepts.json` holds the exact terms of the current review and drives the automated
 title/abstract/keywords pre-filter. Since v4, OpenAlex already searches title, abstract and
 keywords only, so the pre-filter removes few records (20 of 386 in v4); it is kept as a
-consistency check across sources. Keep it in sync with sysrev-search whenever a term
+consistency check across sources. Keep it in sync with litpilot whenever a term
 changes:
 
 ```bash
@@ -147,3 +147,4 @@ revised.
 | 2026-12-02 | `check_known_studies` v5 (11 validation DOIs + Forward Engineering) | **11/12**: all found except *Using AI Assistants in Software Development…* (CCS 2024), which has no data-protection wording |
 | 2026-12-02 | Pre-filter v5 (`concepts.json` = v5 terms) | 1499 → keep 718, no_abstract 21, exclude 760 → `screening/prefilter_kept_v5.csv`, `screening/prefilter_excluded_v5.csv`. All 11 found validation studies `keep`. 733 of the excluded are arXiv-only records: arXiv stems words (memoriz* also returns "memory", "code model" also returns "coding"); a sample of 12 confirms off-topic papers (LLM agent memory, inference systems). 350 of 351 v4 `keep` are still `keep`; the exception (*SwiftKV*, an inference-speed paper) is off-topic. **Title/abstract screening set: 739 records** (`prefilter_kept_v5.csv`) |
 | 2026-12-02 | Protocol §7/§7.1 aligned with sysrev-search screening (user instruction; eligibility criteria §4 unchanged): all 1,499 records screened, keyword pre-filter kept only as a cross-check (pre-filter control removed); first pass `claude-opus-5-5`, second pass `claude-sonnet-5-5` in reverse order, resolver `claude-opus-5-5` on disagreements; one instruction `screening-v1` (sysrev-search `SYSTEM_PROMPT`); batches of 20 in isolated `claude -p` sessions; full text with verified quotes; §10 limitations updated accordingly | protocol updated |
+| 2026-12-03 | sysrev-search renamed **litpilot** by the user (same tool and code history, same review ids; reviews moved to `~/.local/share/litpilot/reviews`; MCP tools now `mcp__litpilot__*`). Log rows above keep the name in use at the time | — |

@@ -1,4 +1,4 @@
-"""CLI: pre-filter a sysrev-search CSV export on title, abstract and keywords.
+"""CLI: pre-filter a litpilot CSV export on title, abstract and keywords.
 
 Usage: uv run python -m ai_code_anonymization.entrypoints.prefilter \
     RECORDS_CSV CONCEPTS_JSON KEPT_CSV EXCLUDED_CSV
@@ -19,7 +19,7 @@ from ai_code_anonymization.domain.prefilter import Decision, Record, compile_con
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Pre-filter a sysrev-search CSV export on title, abstract and keywords."
+        description="Pre-filter a litpilot CSV export on title, abstract and keywords."
     )
     for name in ("records", "concepts", "kept", "excluded"):
         parser.add_argument(name, type=Path)

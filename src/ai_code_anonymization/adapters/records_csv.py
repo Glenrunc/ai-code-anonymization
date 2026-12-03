@@ -1,4 +1,4 @@
-"""Read and write record CSV files exported by sysrev-search, and the concept term file."""
+"""Read and write record CSV files exported by litpilot, and the concept term file."""
 
 import csv
 import json

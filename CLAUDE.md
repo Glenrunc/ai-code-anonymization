@@ -5,7 +5,7 @@ Scoping review (PICOC) on anonymizing customer data when using AI coding assista
 ## Research context
 
 This repository holds a scoping review, not only code. Read `protocol/protocol.md` and
-`search/strategy.md` first. Search work uses the `sysrev-search` MCP tools with review_id
+`search/strategy.md` first. Search work uses the `litpilot` MCP tools (formerly sysrev-search) with review_id
 `be854f75ddbd`; log every search action in the table at the end of `search/strategy.md`.
 Never commit files from `search/exports/` or `screening/` (licensed data, repository is
 public). Do not add terms to the search strategy without the user's agreement.

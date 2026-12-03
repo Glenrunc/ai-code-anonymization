@@ -85,9 +85,9 @@ Open sources only (decision 2026-12-02):
 
 | Source | Access | Tool |
 |---|---|---|
-| OpenAlex, Semantic Scholar, arXiv | open | sysrev-search `search_sources` |
+| OpenAlex, Semantic Scholar, arXiv | open | litpilot `search_sources` (named sysrev-search until 2026-12-03) |
 | Grey literature: vendor documentation and data-handling policies (Anthropic, GitHub, OpenAI, Google, AWS, Cursor, Tabnine), OWASP Top 10 for LLM Applications, ENISA, CNIL, PII and secret-detection tools | open | targeted consultation, logged in `search/grey_literature.md` |
-| Citation chasing (backward and forward) | open (OpenAlex) | sysrev-search `chase_citations` on included studies |
+| Citation chasing (backward and forward) | open (OpenAlex) | litpilot `chase_citations` on included studies |
 | IEEE Xplore, ACM Digital Library | institutional | **conditional**: searched only if validation (§6) shows missing studies published by IEEE or ACM |
 
 Not searched: Scopus and Web of Science (paid, no access in this project); PubMed, Europe
@@ -105,15 +105,15 @@ or ACM DL are added if studies from those publishers are missed.
 
 See `search/strategy.md`. Validated against `search/known_studies.txt`: 10 to 15 relevant
 studies chosen independently of our search results (studies included in a prior systematic
-review of the topic), checked with sysrev-search `check_known_studies`. Each missed study is
+review of the topic), checked with litpilot `check_known_studies`. Each missed study is
 diagnosed: a missing term (proposed to the user, since it changes the strategy), a source not
 searched (IEEE Xplore or ACM DL then searched), or a record outside the eligibility limits.
 
 ## 7. Selection
 
-Records are deduplicated with sysrev-search, then **all** deduplicated records (1,499 in
+Records are deduplicated with litpilot, then **all** deduplicated records (1,499 in
 review `be854f75ddbd`) are screened on title and abstract, then on full text, by the
-automated method below, run by sysrev-search (`run_screening_pass`).
+automated method below, run by litpilot (`run_screening_pass`).
 
 The keyword pre-filter (`search/concepts.json`, `src/ai_code_anonymization/domain/prefilter.py`)
 is no longer used for selection. It is kept only as a cross-check: its keep/exclude split is
@@ -134,7 +134,7 @@ action.
   both decisions and their reasons and gives a final, argued decision. Records on which the
   two passes agree take that decision.
 - **One versioned instruction** for all passes: `screening-v1`, the system prompt of
-  sysrev-search (`SYSTEM_PROMPT` in `sysrev_search/domain/screening_prompt.py`). It asks the
+  litpilot (`SYSTEM_PROMPT` in `litpilot/domain/screening_prompt.py`). It asks the
   model to judge each record only against the criteria and the information shown, without
   outside knowledge of the work; on title and abstract, to include when the record may meet
   the criteria or when the information is not enough to decide, and to exclude only when a
@@ -150,17 +150,17 @@ action.
 - **Agreement**: Cohen's kappa between the first and second passes, reported for each stage
   with the raw counts.
 - **Full text**: the open-access PDF of each record included on title and abstract is
-  retrieved by sysrev-search (`retrieve_full_texts`, via OpenAlex and arXiv) and judged
+  retrieved by litpilot (`retrieve_full_texts`, via OpenAlex and arXiv) and judged
   alone, with the same criteria. Each decision must quote, word for word, the passage of the
-  article it rests on; sysrev-search checks that the quote is in the extracted text and
+  article it rests on; litpilot checks that the quote is in the extracted text and
   refuses the decision otherwise. Records whose PDF cannot be retrieved are counted as "not
   retrieved" (PRISMA) and are not judged.
 - **Records**: decisions, models, instruction version and a fingerprint of the criteria are
-  stored in the sysrev-search review and reported in its PRISMA report. Exports of the
+  stored in the litpilot review and reported in its PRISMA report. Exports of the
   decisions go to `screening/` (not published: licensed metadata). Methodological decisions
   are logged in `search/strategy.md`.
 - **Human audit**: at the end of title/abstract screening, 50 records drawn at random by
-  sysrev-search (`screening_audit`; includes and excludes mixed) are screened by the author
+  litpilot (`screening_audit`; includes and excludes mixed) are screened by the author
   blind to the models' decisions. Agreement between the author and the final decisions
   (Cohen's kappa) is reported. A kappa below 0.6, or any include missed by the models, stops
   the review and leads to a revision of the instructions and a new screening of the affected

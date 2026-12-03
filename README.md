@@ -5,7 +5,7 @@ Scoping review (PICOC) on anonymizing customer data when using AI coding assista
 ## Research
 
 Scoping review, PICOC framework, PRISMA-ScR reporting. Search phase run with the
-`sysrev-search` MCP tools (review_id `be854f75ddbd`).
+`litpilot` MCP tools (named sysrev-search until 2026-12-03) (review_id `be854f75ddbd`).
 
 | Folder | Content |
 |---|---|
