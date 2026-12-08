@@ -1,6 +1,6 @@
 # Not retrieved at full text — review 60f7433c51ab (v5.1)
 
-Generated 2026-12-08. 76 title/abstract includes without a full text; they are not screened on full text and count as "reports not retrieved" in PRISMA. Add a PDF later with `add_full_text`; the expected file names and open versions found are in `missing_full_texts.md`.
+Updated 2026-12-08. 77 title/abstract-included records without a full text; not screened on full text, counted as "reports not retrieved" in PRISMA. Expected file names and open versions: `missing_full_texts.md`.
 
 | # | record_id | Title | Year | DOI | Status |
 |---|---|---|---|---|---|
@@ -45,38 +45,39 @@ Generated 2026-12-08. 76 title/abstract includes without a full text; they are n
 | 39 | `openalex:W7164979469` | Intelligent Conversation System for Multilingual Financial Industry | 2026 | — | no DOI |
 | 40 | `openalex:W7222809953` | Internal Source-Code Leakage from Coding-Agent Rewrites: Defence by Authorised Observation | 2026 | 10.2139/ssrn.7624586 | no open-access PDF found |
 | 41 | `openalex:W7240534571` | Isomorphed and audited data for paper: Memorization Diagnostics for Code LLMs Should Be Architecture and Scale Aware | 2026 | 10.5281/zenodo.24636388 | no open-access PDF found |
-| 42 | `openalex:W7169503155` | Leveraging LLMs for Alert Summarization and Mitigation Plan Generation | 2026 | 10.1145/3803437.3805255 | no open-access PDF found |
-| 43 | `openalex:W4411659522` | LLMs in AppSec Workflows: Risks, Benefits, and Guardrails | 2024 | 10.63282/3050-9416.ijaibdcms-v5i3p109 | no open-access PDF found |
-| 44 | `openalex:W7128650034` | Lost in The Latent Space: Understanding, Auditing, and Evaluating Machine Learning Models for Code | 2025 | — | no DOI |
-| 45 | `openalex:W7124518607` | Mitigating Vulnerability Leakage From LLMS For Secure Code Analysis | 2025 | — | no DOI |
-| 46 | `openalex:W7169861321` | Native-IA: Governance Framework for AI-Assisted Software Engineering (Anonymized for Review) | 2026 | 10.5281/zenodo.21469328 | no open-access PDF found |
-| 47 | `openalex:W4411088313` | Patch the Leak: Strengthening CodeLLMs Against Privacy Extraction Threats | 2025 | 10.1145/3713081.3732931 | no open-access PDF found |
-| 48 | `openalex:W4417164108` | Peeking inside the black box: Training data exposure in code language models | 2025 | 10.1016/j.jss.2025.112729 | no open-access PDF found |
-| 49 | `semanticscholar:09f66bd18d272e5dad48f87771bed5bc52b109c0` | PolicyGuard: Prompt-Configurable Semantic DLP for LLM Coding Agents | 2026 | 10.48550/arxiv.2608.02687 | withdrawn by the authors (not to be added) |
-| 50 | `openalex:W7155545903` | Preparing the Enterprise for AI-Driven Software Development: A Readiness Framework for Organizational Transformation | 2026 | 10.5281/zenodo.19734136 | no open-access PDF found |
-| 51 | `openalex:W7212090029` | Privacy at What Cost? Benchmarking the Coding Proficiency of Local vs. Cloud LLMs | 2026 | — | no DOI |
-| 52 | `openalex:W7164483096` | Prompt Engineering for Secure AI Design and Cyber Defense | 2026 | 10.1007/978-3-032-25874-8_8 | no open-access PDF found |
-| 53 | `openalex:W7124136048` | ProSan: Utility-Based Prompt Privacy Sanitizer | 2026 | 10.1109/tifs.2026.3654397 | no open-access PDF found |
-| 54 | `openalex:W7223466993` | Replication package for "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models" | 2026 | 10.5281/zenodo.23611456 | no open-access PDF found |
-| 55 | `openalex:W7164628245` | Retrieval-Augmented Generation for Internal Documentation Querying and Sequence Code Generation : A Proof-of-Concept Study with Data Confidentiality Considerations | 2026 | — | no DOI |
-| 56 | `openalex:W7223395079` | SafeAgent: A Safety Intervention Framework for LLM-Based Coding Agents in CI/CD Pipelines | 2026 | 10.5281/zenodo.23582975 | no open-access PDF found |
-| 57 | `openalex:W7166824670` | Secure Automatic Code Generation Using Federated Learning and Transformer Models | 2026 | 10.1109/ci2a69097.2026.11577110 | no open-access PDF found |
-| 58 | `openalex:W7125605419` | Security Disclosure: AI Assistants as Reconnaissance Vectors in Developer Environments | 2026 | 10.5281/zenodo.18363669 | no open-access PDF found |
-| 59 | `openalex:W7134272458` | Security implications of using LLM in software development | 2026 | 10.1063/5.0322363 | no open-access PDF found |
-| 60 | `openalex:W7127161588` | Shadow AI to Strategic AI: Discovery, Risk Scoring, and Containment | 2026 | 10.5281/zenodo.18461497 | no open-access PDF found |
-| 61 | `openalex:W7166687300` | SigRank VS Code — Inline AI Operator Token Efficiency | 2026 | 10.5281/zenodo.21071159 | no open-access PDF found |
-| 62 | `openalex:W7238736268` | SLRM: ISO/IEC 27005 secret-leakage risk model for AI coding assistants | 2026 | 10.5281/zenodo.24469552 | no open-access PDF found |
-| 63 | `openalex:W7223204194` | Swarm-Mesh: A Modular, Offline-First Architecture for Verified Code Generation with Small Domain-Specialist Language Models and Privacy-Preserving Peer-to-Peer Adaptation | 2026 | 10.5281/zenodo.23580572 | no open-access PDF found |
-| 64 | `openalex:W7172088370` | synthetic-sensitive-data-in-source-code-n300 | 2026 | 10.57967/hf/9800 | no open-access PDF found |
-| 65 | `openalex:W7225718879` | The Cost of AI when the Bill Comes Due: Inside the AI Industry's Spending Hangover | 2026 | 10.1109/et72079.2026.11768476 | no open-access PDF found |
-| 66 | `openalex:W7225194504` | The More You Tune, the More They Spill? An empirical study of data leakage from code models under fine-tuning, quantization, and parameter-efficient adaptation | 2026 | 10.1007/s10664-026-10966-5 | PDF parse error |
-| 67 | `openalex:W7105597141` | The Power of Small LLMs: A Multi-Agent for Code Generation via Dynamic Precaution Tuning | 2025 | 10.1109/tse.2025.3632508 | no open-access PDF found |
-| 68 | `openalex:W7219259269` | Towards Policy Development for LLM-Assisted Software Engineering: A Case Study on LLM-Assisted Bug Fixing | 2026 | — | no DOI |
-| 69 | `openalex:W4412703994` | Towards Privacy-Preserving Code Generation: Understanding and Mitigating Memorization in Code Large Language Models | 2025 | 10.1145/3696630.3731473 | HTTP 403 (publisher) |
-| 70 | `openalex:W7112823045` | Towards robust, secure, and privacy-aware large language models of code | 2024 | — | no DOI |
-| 71 | `openalex:W4398756689` | Towards Safe, Secure, and Usable LLMs4Code | 2024 | 10.1145/3639478.3639803 | HTTP 403 (publisher) |
-| 72 | `openalex:W7217234049` | Transformative AI-Driven Quality Assurance Frameworks For Enterprise Software Evolution And Digital Maturity | 2026 | — | no DOI |
-| 73 | `openalex:W7208730778` | Turning Over a New Leaf: Machine Unlearning for Malicious Code Removal in LLMs | 2026 | 10.2139/ssrn.7412271 | no open-access PDF found |
-| 74 | `openalex:W7170354329` | Vibe Coding: A New Paradigm in Software Development Assisted by Artificial Intelligence | 2026 | 10.1109/ecai69016.2026.11613779 | no open-access PDF found |
-| 75 | `openalex:W7162760808` | What Does an AI Agent Do When It Doesn't Know It's Being Watched? A surveillance-behavior pre-study | 2026 | 10.5281/zenodo.20438159 | no open-access PDF found |
-| 76 | `openalex:W7225998154` | Workplace AI Usage & Security Pulse Survey | 2026 | 10.17632/khx7dkyhm7 | no open-access PDF found |
+| 42 | `openalex:W7240531606` | Isomorphed and audited data for paper: Memorization Diagnostics for Code LLMs Should Be Architecture and Scale Aware | 2026 | 10.5281/zenodo.24630835 | no open-access PDF found |
+| 43 | `openalex:W7169503155` | Leveraging LLMs for Alert Summarization and Mitigation Plan Generation | 2026 | 10.1145/3803437.3805255 | no open-access PDF found |
+| 44 | `openalex:W4411659522` | LLMs in AppSec Workflows: Risks, Benefits, and Guardrails | 2024 | 10.63282/3050-9416.ijaibdcms-v5i3p109 | no open-access PDF found |
+| 45 | `openalex:W7128650034` | Lost in The Latent Space: Understanding, Auditing, and Evaluating Machine Learning Models for Code | 2025 | — | no DOI |
+| 46 | `openalex:W7124518607` | Mitigating Vulnerability Leakage From LLMS For Secure Code Analysis | 2025 | — | no DOI |
+| 47 | `openalex:W7169861321` | Native-IA: Governance Framework for AI-Assisted Software Engineering (Anonymized for Review) | 2026 | 10.5281/zenodo.21469328 | no open-access PDF found |
+| 48 | `openalex:W4411088313` | Patch the Leak: Strengthening CodeLLMs Against Privacy Extraction Threats | 2025 | 10.1145/3713081.3732931 | no open-access PDF found |
+| 49 | `openalex:W4417164108` | Peeking inside the black box: Training data exposure in code language models | 2025 | 10.1016/j.jss.2025.112729 | no open-access PDF found |
+| 50 | `semanticscholar:09f66bd18d272e5dad48f87771bed5bc52b109c0` | PolicyGuard: Prompt-Configurable Semantic DLP for LLM Coding Agents | 2026 | 10.48550/arxiv.2608.02687 | withdrawn by the authors (not to be added) |
+| 51 | `openalex:W7155545903` | Preparing the Enterprise for AI-Driven Software Development: A Readiness Framework for Organizational Transformation | 2026 | 10.5281/zenodo.19734136 | no open-access PDF found |
+| 52 | `openalex:W7212090029` | Privacy at What Cost? Benchmarking the Coding Proficiency of Local vs. Cloud LLMs | 2026 | — | no DOI |
+| 53 | `openalex:W7164483096` | Prompt Engineering for Secure AI Design and Cyber Defense | 2026 | 10.1007/978-3-032-25874-8_8 | no open-access PDF found |
+| 54 | `openalex:W7124136048` | ProSan: Utility-Based Prompt Privacy Sanitizer | 2026 | 10.1109/tifs.2026.3654397 | no open-access PDF found |
+| 55 | `openalex:W7223466993` | Replication package for "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models" | 2026 | 10.5281/zenodo.23611456 | no open-access PDF found |
+| 56 | `openalex:W7164628245` | Retrieval-Augmented Generation for Internal Documentation Querying and Sequence Code Generation : A Proof-of-Concept Study with Data Confidentiality Considerations | 2026 | — | no DOI |
+| 57 | `openalex:W7223395079` | SafeAgent: A Safety Intervention Framework for LLM-Based Coding Agents in CI/CD Pipelines | 2026 | 10.5281/zenodo.23582975 | no open-access PDF found |
+| 58 | `openalex:W7166824670` | Secure Automatic Code Generation Using Federated Learning and Transformer Models | 2026 | 10.1109/ci2a69097.2026.11577110 | no open-access PDF found |
+| 59 | `openalex:W7125605419` | Security Disclosure: AI Assistants as Reconnaissance Vectors in Developer Environments | 2026 | 10.5281/zenodo.18363669 | no open-access PDF found |
+| 60 | `openalex:W7134272458` | Security implications of using LLM in software development | 2026 | 10.1063/5.0322363 | no open-access PDF found |
+| 61 | `openalex:W7127161588` | Shadow AI to Strategic AI: Discovery, Risk Scoring, and Containment | 2026 | 10.5281/zenodo.18461497 | no open-access PDF found |
+| 62 | `openalex:W7166687300` | SigRank VS Code — Inline AI Operator Token Efficiency | 2026 | 10.5281/zenodo.21071159 | no open-access PDF found |
+| 63 | `openalex:W7238736268` | SLRM: ISO/IEC 27005 secret-leakage risk model for AI coding assistants | 2026 | 10.5281/zenodo.24469552 | no open-access PDF found |
+| 64 | `openalex:W7223204194` | Swarm-Mesh: A Modular, Offline-First Architecture for Verified Code Generation with Small Domain-Specialist Language Models and Privacy-Preserving Peer-to-Peer Adaptation | 2026 | 10.5281/zenodo.23580572 | no open-access PDF found |
+| 65 | `openalex:W7172088370` | synthetic-sensitive-data-in-source-code-n300 | 2026 | 10.57967/hf/9800 | no open-access PDF found |
+| 66 | `openalex:W7225718879` | The Cost of AI when the Bill Comes Due: Inside the AI Industry's Spending Hangover | 2026 | 10.1109/et72079.2026.11768476 | no open-access PDF found |
+| 67 | `openalex:W7225194504` | The More You Tune, the More They Spill? An empirical study of data leakage from code models under fine-tuning, quantization, and parameter-efficient adaptation | 2026 | 10.1007/s10664-026-10966-5 | PDF parse error |
+| 68 | `openalex:W7105597141` | The Power of Small LLMs: A Multi-Agent for Code Generation via Dynamic Precaution Tuning | 2025 | 10.1109/tse.2025.3632508 | no open-access PDF found |
+| 69 | `openalex:W7219259269` | Towards Policy Development for LLM-Assisted Software Engineering: A Case Study on LLM-Assisted Bug Fixing | 2026 | — | no DOI |
+| 70 | `openalex:W4412703994` | Towards Privacy-Preserving Code Generation: Understanding and Mitigating Memorization in Code Large Language Models | 2025 | 10.1145/3696630.3731473 | HTTP 403 (publisher) |
+| 71 | `openalex:W7112823045` | Towards robust, secure, and privacy-aware large language models of code | 2024 | — | no DOI |
+| 72 | `openalex:W4398756689` | Towards Safe, Secure, and Usable LLMs4Code | 2024 | 10.1145/3639478.3639803 | HTTP 403 (publisher) |
+| 73 | `openalex:W7217234049` | Transformative AI-Driven Quality Assurance Frameworks For Enterprise Software Evolution And Digital Maturity | 2026 | — | no DOI |
+| 74 | `openalex:W7208730778` | Turning Over a New Leaf: Machine Unlearning for Malicious Code Removal in LLMs | 2026 | 10.2139/ssrn.7412271 | no open-access PDF found |
+| 75 | `openalex:W7170354329` | Vibe Coding: A New Paradigm in Software Development Assisted by Artificial Intelligence | 2026 | 10.1109/ecai69016.2026.11613779 | no open-access PDF found |
+| 76 | `openalex:W7162760808` | What Does an AI Agent Do When It Doesn't Know It's Being Watched? A surveillance-behavior pre-study | 2026 | 10.5281/zenodo.20438159 | no open-access PDF found |
+| 77 | `openalex:W7225998154` | Workplace AI Usage & Security Pulse Survey | 2026 | 10.17632/khx7dkyhm7 | no open-access PDF found |
