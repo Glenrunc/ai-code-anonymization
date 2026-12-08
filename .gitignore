@@ -19,3 +19,7 @@ search/exports/*
 !search/exports/README.md
 screening/*
 !screening/README.md
+!screening/missing_full_texts.md
+
+# Full-text PDFs are copyrighted: never commit
+fulltext/
