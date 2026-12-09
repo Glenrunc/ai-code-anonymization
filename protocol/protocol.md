@@ -90,6 +90,16 @@ Open sources only (decision 2026-12-02):
 | Citation chasing (backward and forward) | open (OpenAlex) | litpilot `chase_citations` on included studies |
 | IEEE Xplore, ACM Digital Library | institutional | **conditional**: searched only if validation (§6) shows missing studies published by IEEE or ACM |
 
+Citation chasing rounds (amendment 2026-12-09, decided after the title/abstract screening of
+round 1 and before its full-text results): chasing is iterative, following Wohlin's
+snowballing guidelines for software engineering (2014). Round 1 starts from the studies
+included on full text after the database search. Each later round starts only from the
+studies newly included on full text by the previous round (backward and forward), and is
+screened with the same method (§7). Chasing stops when a round adds no new study included
+on full text, and after 3 rounds at most; a round that adds fewer than 5 new studies on full
+text is the last one. The number of rounds and what each one added are reported (PRISMA
+flow, §10).
+
 Not searched: Scopus and Web of Science (paid, no access in this project); PubMed, Europe
 PMC and ClinicalTrials.gov (off-topic).
 
